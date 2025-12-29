@@ -1,0 +1,247 @@
+/* ============================================
+   VEROSSI EDITORIAL LANDING PAGE
+   Minimal, architectural, calm aesthetic
+   ============================================ */
+
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   BODY & GRID BLUEPRINT
+   
+   The grid is created using CSS linear-gradient backgrounds.
+   Two overlapping gradients create the horizontal and vertical lines:
+   - First gradient: vertical lines (repeating every 40px)
+   - Second gradient: horizontal lines (repeating every 40px)
+   
+   The grid lines are thin (1px) black with low opacity for subtlety.
+   Rounded intersection nodes are created using radial-gradient
+   circles positioned at each grid intersection.
+   ============================================ */
+
+body {
+    /* Base background color: off-white paper */
+    background-color: #fdfcf7;
+    
+    /* Create the grid blueprint using layered gradients */
+    background-image: 
+        /* Vertical grid lines - repeating every 40px */
+        repeating-linear-gradient(
+            to right,
+            transparent 0px,
+            transparent 39px,
+            rgba(0, 0, 0, 0.08) 39px,
+            rgba(0, 0, 0, 0.08) 40px
+        ),
+        /* Horizontal grid lines - repeating every 40px */
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 39px,
+            rgba(0, 0, 0, 0.08) 39px,
+            rgba(0, 0, 0, 0.08) 40px
+        ),
+        /* Intersection nodes - small circles at grid crossings */
+        radial-gradient(
+            circle at 0px 0px,
+            rgba(0, 0, 0, 0.15) 2px,
+            transparent 2px
+        );
+    
+    /* Position the node pattern to align with grid intersections */
+    background-size: 
+        40px 100%,  /* Vertical lines */
+        100% 40px,  /* Horizontal lines */
+        40px 40px;  /* Intersection nodes */
+    
+    background-position: 
+        0 0,        /* Vertical lines start */
+        0 0,        /* Horizontal lines start */
+        0 0;        /* Nodes at intersections */
+    
+    /* Ensure grid covers full viewport */
+    min-height: 100vh;
+    width: 100%;
+    
+    /* Typography defaults */
+    font-family: 'Space Mono', monospace;
+    color: #000000;
+    
+    /* Smooth font rendering for crisp appearance */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   LAYOUT CONTAINER
+   
+   Centers all content both horizontally and vertically
+   in the viewport. Creates calm, breathable whitespace.
+   ============================================ */
+
+.page-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    
+    /* Position above the grid background */
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   TYPOGRAPHY - TITLE "VEROSSI"
+   
+   Font Choice: Space Mono provides a geometric, monospace
+   structure that can be styled to appear pixelated/bitmap-like.
+   
+   Pixelation Approach:
+   - Use image-rendering to prevent smoothing
+   - Heavy font-weight for bold bitmap appearance
+   - Letter-spacing for architectural precision
+   - Transform to uppercase for editorial impact
+   
+   Animation: Subtle fade-in with slight upward motion
+   creates gentle reveal on page load.
+   ============================================ */
+
+.title {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(3rem, 12vw, 8rem);
+    font-weight: 700;
+    color: #000000;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    
+    /* Crisp, pixelated rendering - simulates bitmap/pixel effect */
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    -webkit-font-smoothing: never;
+    -moz-osx-font-smoothing: unset;
+    font-smooth: never;
+    
+    /* Fade-in animation on page load */
+    animation: fadeInUp 1.2s ease-out forwards;
+    opacity: 0;
+}
+
+/* ============================================
+   TYPOGRAPHY - TAGLINE
+   
+   Font Choice: Crimson Text italic provides elegant,
+   editorial serif contrast to the monospace title.
+   
+   Style: Lighter weight, smaller scale, centered below
+   the title with generous spacing for calm hierarchy.
+   ============================================ */
+
+.tagline {
+    font-family: 'Crimson Text', serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-style: italic;
+    font-weight: 400;
+    color: #000000;
+    text-align: center;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+    max-width: 600px;
+    
+    /* Delayed fade-in for subtle reveal hierarchy */
+    animation: fadeInUp 1.2s ease-out 0.3s forwards;
+    opacity: 0;
+}
+
+/* ============================================
+   ANIMATIONS
+   
+   Fade-In with Upward Motion:
+   - Opacity transitions from 0 to 1
+   - Slight vertical translate (-20px to 0) creates
+     gentle upward reveal motion
+   - Timing: Ease-out for natural deceleration
+   - Duration: 1.2s for calm, unhurried entrance
+   
+   No aggressive motion, parallax, or scroll-jacking.
+   Purely CSS-based for performance and simplicity.
+   ============================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   
+   Ensures content remains centered and readable
+   across all viewport sizes. Typography scales
+   fluidly using clamp() functions.
+   ============================================ */
+
+@media (max-width: 768px) {
+    .page-container {
+        padding: 1rem;
+    }
+    
+    .title {
+        margin-bottom: 1rem;
+    }
+    
+    /* Maintain grid visibility on smaller screens */
+    body {
+        background-size: 
+            40px 100%,
+            100% 40px,
+            40px 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        letter-spacing: 0.03em;
+    }
+    
+    .tagline {
+        font-size: 0.875rem;
+    }
+}
+
+/* ============================================
+   PRINT STYLES (Optional Enhancement)
+   
+   Ensures the page prints cleanly if needed,
+   removing animations and optimizing contrast.
+   ============================================ */
+
+@media print {
+    body {
+        background: #fdfcf7;
+        background-image: none;
+    }
+    
+    .title,
+    .tagline {
+        animation: none;
+        opacity: 1;
+    }
+}
